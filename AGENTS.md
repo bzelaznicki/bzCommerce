@@ -22,9 +22,9 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Typecheck frontend: `pnpm run types:check`
+- Lint/format frontend: `pnpm run check` / `pnpm run check:fix`
+- Build frontend assets: `pnpm run build` (or `pnpm run build:ssr` for SSR)
 
 ## Conventions
 

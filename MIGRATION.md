@@ -56,8 +56,8 @@ codebase, so check `docs/` first.
       `resources/js/welcome/`, `tests/feature/welcome_test.go`) once you have a real
       home page, not before. It's a working example of the patterns.
 - [ ] Add CI now, so every later phase is checked: a GitHub Actions workflow with a
-      `postgres` service that runs `go vet ./...`, `go test ./...`, `npm ci`,
-      `npm run types:check` and `npm run check`.
+      `postgres` service that runs `go vet ./...`, `go test ./...`, `pnpm install --frozen-lockfile`,
+      `pnpm run types:check` and `pnpm run check`.
 
 - [ ] Merge `rewrite/laravel-go` into `main` once CI is green (first suspend any service that auto-deploys from `main`: the legacy app deployed to Render). After that, use one short-lived branch per Linear issue.
 
@@ -152,7 +152,7 @@ reference: `handler_api_products.go`, `handler_api_category.go`,
 - [ ] `handlers/products` `Show` by slug: product, variants, price range, stock per variant
 - [ ] 404 for unknown slugs (route model binding: `docs/models.md`, "Finding a model from a route")
 - [ ] Page titles and meta via `docs/head.md`. SEO is the reason for SSR.
-- [ ] Turn on SSR: `INERTIA_SSR=true`, `npm run build:ssr`, `npm run ssr`. View source and confirm the HTML contains the product name. Keep admin pages and `window`-touching code out of the SSR entry.
+- [ ] Turn on SSR: `INERTIA_SSR=true`, `pnpm run build:ssr`, `pnpm run ssr`. View source and confirm the HTML contains the product name. Keep admin pages and `window`-touching code out of the SSR entry.
 - [ ] Delete the welcome page now
 
 **Tests:**
@@ -272,7 +272,7 @@ Don't test the framework itself, only your rules.
 
 Read `docs/deployment.md` and `docs/queues.md` ("Running workers in production").
 
-- [ ] Build: `npm ci && npm run build:ssr && go build -o app .`
+- [ ] Build: `pnpm install --frozen-lockfile && pnpm run build:ssr && go build -o app .`
 - [ ] Processes: the Go app (`./app`), the SSR server (`node bootstrap/ssr/app.js`), and a queue worker (`./app queue:work`). On Railway: either one service with a small process manager, or separate services built from the same repo with different start commands.
 - [ ] Env: `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `DATABASE_URL`, `INERTIA_SSR=true`, bucket credentials, mail settings. Run `laravel migrate` on deploy.
 - [ ] Health check on `/up`
