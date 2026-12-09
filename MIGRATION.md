@@ -6,6 +6,9 @@ This is a step-by-step guide for rebuilding bzCommerce by hand. The old Go API +
 Next.js code is kept at the `legacy` tag as reference. It isn't deployed anywhere,
 so there's no data to migrate and nothing has to stay working between steps.
 
+Work is tracked in Linear: project **bzCommerce (Laravel Go Rewrite)**, with one milestone per phase
+(M0–M7) and one issue per PR (BZ-235 to BZ-271).
+
 Each phase lists what to build, where the old behaviour lives, which framework docs
 to read first, and how to tell it's done. Tick the boxes as you go.
 
@@ -56,7 +59,9 @@ codebase, so check `docs/` first.
       `postgres` service that runs `go vet ./...`, `go test ./...`, `npm ci`,
       `npm run types:check` and `npm run check`.
 
-**Done when:** CI is green on a pushed branch.
+- [ ] Merge `rewrite/laravel-go` into `main` once CI is green (first suspend any service that auto-deploys from `main`: the legacy app deployed to Render). After that, use one short-lived branch per Linear issue.
+
+**Done when:** CI is green and the rewrite is on `main`.
 
 ---
 
@@ -271,7 +276,6 @@ Read `docs/deployment.md` and `docs/queues.md` ("Running workers in production")
 - [ ] Processes: the Go app (`./app`), the SSR server (`node bootstrap/ssr/app.js`), and a queue worker (`./app queue:work`). On Railway: either one service with a small process manager, or separate services built from the same repo with different start commands.
 - [ ] Env: `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `DATABASE_URL`, `INERTIA_SSR=true`, bucket credentials, mail settings. Run `laravel migrate` on deploy.
 - [ ] Health check on `/up`
-- [ ] Merge `rewrite/laravel-go` into `main`
 
 **Done when:** a guest can buy something on the deployed site and an admin can see the order.
 
