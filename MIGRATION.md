@@ -55,11 +55,11 @@ codebase, so check `docs/` first.
 - [ ] Delete the welcome page (`handlers/welcome`, `resources/js/pages/Welcome.tsx`,
       `resources/js/welcome/`, `tests/feature/welcome_test.go`) once you have a real
       home page, not before. It's a working example of the patterns.
-- [ ] Add CI now, so every later phase is checked: a GitHub Actions workflow with a
+- [x] Add CI now, so every later phase is checked: a GitHub Actions workflow with a
       `postgres` service that runs `go vet ./...`, `go test ./...`, `pnpm install --frozen-lockfile`,
       `pnpm run types:check` and `pnpm run check`.
 
-- [ ] Merge `rewrite/laravel-go` into `main` once CI is green (first suspend any service that auto-deploys from `main`: the legacy app deployed to Render). After that, use one short-lived branch per Linear issue.
+- [x] Merge `rewrite/laravel-go` into `main` once CI is green (first suspend any service that auto-deploys from `main`: the legacy app deployed to Render). After that, use one short-lived branch per Linear issue.
 
 **Done when:** CI is green and the rewrite is on `main`.
 
@@ -96,7 +96,7 @@ timestamps), and the `uuid-ossp` extension.
 
 - [ ] Generate migrations (`docs/migrations.md`, "Generating migrations") and register them in `database/migrations/migrations.go`
 - [ ] Models in `models/`: `Category` (parent/children), `Product` (category, variants), `ProductVariant`, `Country`, `ShippingOption`, `PaymentOption`, `UserAddress`, `Cart` (items), `CartItem` (variant), `Order` (items, user, countries, options), `OrderItem`. Enum columns: `docs/models.md`, "Enum columns".
-- [ ] Add `IsAdmin`, `IsActive`, `DisabledAt` to `models.User`
+- [x] Add `IsAdmin`, `IsActive`, `DisabledAt` to `models.User`
 - [ ] Factories for every model (`docs/factories.md`), including states such as `admin`, `inactive`, `outOfStock`
 - [ ] Seeders: `CountrySeeder` (the 26 legacy countries), plus a `DemoSeeder` with categories, products, variants, shipping and payment options, and an admin user. Run with `laravel db:seed`.
 - [ ] `laravel migrate:fresh` then seed. Check the result in `psql`.
