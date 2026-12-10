@@ -2,25 +2,27 @@ package models
 
 import (
 	"context"
-	"strconv"
 	"time"
 
 	"go.laravel.com/auth"
 )
 
 type User struct {
-	ID              int64      `json:"id"`
+	ID              string     `json:"id" db:",ulid"`
 	Name            string     `json:"name"`
 	Email           string     `json:"email"`
 	EmailVerifiedAt *time.Time `json:"email_verified_at"`
+	IsAdmin         bool       `json:"is_admin"`
+	IsActive        bool       `json:"is_active"`
 	Password        string     `json:"-"`
 	RememberToken   *string    `json:"-"`
+	DisabledAt      *time.Time `json:"disabled_at"`
 	CreatedAt       time.Time  `json:"created_at"`
 	UpdatedAt       time.Time  `json:"updated_at"`
 }
 
 func (u User) AuthIdentifier() string {
-	return strconv.FormatInt(u.ID, 10)
+	return u.ID
 }
 
 func (u User) AuthPassword() string {
