@@ -3,6 +3,7 @@ package migrations
 import (
 	"context"
 
+	"go.laravel.com/config"
 	"go.laravel.com/schema"
 )
 
@@ -23,7 +24,7 @@ func createUsersTable(ctx context.Context) error {
 		return err
 	}
 
-	return schema.Create(ctx, "sessions", func(table *schema.Blueprint) {
+	return schema.Create(ctx, config.From(ctx).Session.Table, func(table *schema.Blueprint) {
 		table.String("id").Primary()
 		table.ULID("user_id").Nullable().Index()
 		table.String("ip_address").Length(45).Nullable()
